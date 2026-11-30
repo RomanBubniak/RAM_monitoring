@@ -11,13 +11,10 @@ def bytes2human (num_bytes, name, is_percent = False):
 def comparison (promt):
     while True:
         raw = input(promt).strip().replace(",", ".")
-        if raw.count(".") <= 1 and raw.replace(".", "", 1).isdigit:
+        try:
             return float(raw)
-        print("enter a valid number, for exemple 80, 80.8")
-print("enter your high and critical limits")
-print("percent")
-high_percent = comparison("high: ")
-critical_percent = comparison("critical: ")
+        except ValueError:
+            print("enter a valid number, for exemple 80, 80.8")
 def load_check(some_variable, critical_limit, high_limit):
     if some_variable > critical_limit:
         cur_status = "critical threshold reached stop heavy tasks immediately"
@@ -26,13 +23,20 @@ def load_check(some_variable, critical_limit, high_limit):
     else:
         cur_status = "✅"
     return cur_status
-while True:
-    RAM = psutil.virtual_memory()
-    bytes2human(RAM.total, "total")
-    bytes2human(RAM.available, "available")
-    bytes2human(RAM.used, "used")
-    bytes2human(RAM.percent, "percent", is_percent = True)
-    load_check1 = load_check(RAM.percent, critical_percent, high_percent)
-    print(load_check1)
-    time.sleep(1)
-    os.system("clear")
+if __name__ == "__main__":
+    
+    print("enter your high and critical limits")
+    print("percent")
+    high_percent = comparison("high: ")
+    critical_percent = comparison("critical: ")
+
+    while True:
+        RAM = psutil.virtual_memory()
+        bytes2human(RAM.total, "total")
+        bytes2human(RAM.available, "available")
+        bytes2human(RAM.used, "used")
+        bytes2human(RAM.percent, "percent", is_percent = True)
+        load_check1 = load_check(RAM.percent, critical_percent, high_percent)
+        print(load_check1)
+        time.sleep(1)
+        os.system("clear")
